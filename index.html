@@ -11,8 +11,8 @@
 <meta property="og:url" content="https://rohanchawla2003.github.io/silver-jubilee/">
 <meta property="og:title" content="Sudhir & Sunayna · Silver Jubilee">
 <meta property="og:description" content="You're invited! 25 years together · Wednesday, 17 February 2027 · 6:00 PM · Pallavi Grand Hotel">
-<meta property="og:image" content="https://rohanchawla2003.github.io/silver-jubilee/photos/og.jpg">
-<meta property="og:image:secure_url" content="https://rohanchawla2003.github.io/silver-jubilee/photos/og.jpg">
+<meta property="og:image" content="https://rohanchawla2003.github.io/silver-jubilee/photos/og.jpg?v=3">
+<meta property="og:image:secure_url" content="https://rohanchawla2003.github.io/silver-jubilee/photos/og.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -59,6 +59,13 @@
   /* Devanagari must not be letter-spaced (it breaks the joined letters) */
   html[lang="hi"] .eyebrow, html[lang="hi"] .card h3{letter-spacing:0;font-size:.95rem}
   html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] .big, html[lang="hi"] .sign, html[lang="hi"] .names{line-height:1.45}
+
+  /* Ganesh blessing */
+  .blessing{display:flex;flex-direction:column;align-items:center;gap:.35rem;margin-bottom:1.5rem}
+  .blessing img{height:76px;width:auto}
+  .shloka{font-family:'Tiro Devanagari Hindi',serif;color:var(--rose);font-size:1.05rem;line-height:1.4}
+  #envelope .blessing{margin-bottom:0}
+  #envelope .blessing img{height:60px}
 
   /* header */
   .site-header{border-bottom:1px solid var(--line)}
@@ -185,6 +192,10 @@
 <body>
 <div id="envelope" role="dialog" aria-modal="true" aria-labelledby="env-title">
   <button type="button" class="lang-btn" data-lang-toggle></button>
+  <div class="blessing">
+    <img src="assets/ganesh.png" alt="Lord Ganesha" data-i18n-alt="ganeshAlt" width="41" height="60">
+    <p class="shloka" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+  </div>
   <p class="eyebrow" id="env-title" data-i18n="envTitle">You're invited</p>
   <div class="env" aria-hidden="true">
     <div class="env-back"></div>
@@ -217,6 +228,10 @@
 <main id="main">
   <div class="hero" id="top">
     <div class="container">
+      <div class="blessing">
+        <img src="assets/ganesh.png" alt="Lord Ganesha" data-i18n-alt="ganeshAlt" width="52" height="76">
+        <p class="shloka" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+      </div>
       <p class="eyebrow" data-i18n="heroEyebrow">Silver Jubilee · 25 years together</p>
       <h1 id="title" tabindex="-1" data-i18n="title">Sudhir <span class="amp">&amp;</span> Sunayna</h1>
       <p class="lead" data-i18n="lead">invite you to celebrate with them</p>
@@ -316,6 +331,7 @@
   /* ================= Language (English / हिंदी) ================= */
   const HI = {
     docTitle: 'सुधीर एवं सुनयना · रजत जयंती',
+    ganeshAlt: 'भगवान गणेश',
     envTitle: 'आप सादर आमंत्रित हैं',
     envJubilee: 'रजत जयंती',
     envNames: 'सुधीर एवं सुनयना',
@@ -396,6 +412,7 @@
   // English text for static elements is read straight from the page
   document.querySelectorAll('[data-i18n]').forEach(el => EN[el.dataset.i18n] = el.innerHTML);
   document.querySelectorAll('[data-i18n-aria]').forEach(el => EN[el.dataset.i18nAria] = el.getAttribute('aria-label'));
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => EN[el.dataset.i18nAlt] = el.alt);
 
   let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'en';
   if (lang !== 'hi') lang = 'en';
@@ -407,6 +424,7 @@
     document.title = t('docTitle');
     document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = t(el.dataset.i18n));
     document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => el.alt = t(el.dataset.i18nAlt));
     document.querySelectorAll('[data-lang-toggle]').forEach(b => {
       b.textContent = lang === 'hi' ? 'English' : 'हिंदी';
       b.lang = lang === 'hi' ? 'en' : 'hi';
