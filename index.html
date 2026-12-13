@@ -65,8 +65,6 @@
   .blessing{display:flex;flex-direction:column;align-items:center;gap:.35rem;margin-bottom:1.5rem}
   .blessing img{height:76px;width:auto}
   .shloka{font-family:'Tiro Devanagari Hindi',serif;color:var(--rose);font-size:1.05rem;line-height:1.4}
-  #envelope .blessing{margin-bottom:0}
-  #envelope .blessing img{height:60px}
 
   /* header */
   .site-header{border-bottom:1px solid var(--line)}
@@ -137,11 +135,13 @@
 
   /* falling rose petals over the photos */
   .petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;border-radius:inherit}
-  .petal{position:absolute;top:-8%;animation:fall linear infinite}
+  .petal{position:absolute;top:0;height:100%;will-change:transform;animation:fall linear infinite}
   .petal i{display:block;width:var(--s);height:calc(var(--s) * 1.15);border-radius:85% 0 85% 0;
     background:linear-gradient(135deg,#f6d3d6 0%,#e8a5ad 60%,#d98790 100%);opacity:.85;
     box-shadow:inset -1px -1px 2px rgba(120,40,50,.15);animation:sway ease-in-out infinite}
-  @keyframes fall{to{top:104%}}
+  @keyframes fall{from{transform:translateY(-8%)}to{transform:translateY(104%)}}
+  /* nothing else moves while the envelope is closed or opening */
+  body.locked .petal,body.locked .petal i{animation-play-state:paused}
   @keyframes sway{0%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--x)) rotate(170deg)}100%{transform:translateX(0) rotate(340deg)}}
   .no-petals .petals{display:none}
   @media (prefers-reduced-motion:reduce){ .petals{display:none} }
@@ -162,36 +162,56 @@
   .credit{text-align:right;margin-top:2.5rem;font-size:.85rem;color:var(--muted)}
   .credit strong{color:var(--ink);font-weight:500}
 
-  /* ---------- envelope opening ---------- */
+  /* ---------- envelope opening ----------
+     Four flaps cover the page and meet under a wax seal. A tap lifts the seal, then each flap
+     folds back in turn (top, left, right, bottom). Only transform + opacity animate, so it stays smooth. */
   html:not(.js) #envelope{display:none}
   body.locked{overflow:hidden}
-  #envelope{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
-    padding:2rem;background:var(--bg);text-align:center;cursor:pointer;transition:opacity .9s ease, visibility .9s ease}
-  #envelope.done{opacity:0;visibility:hidden}
-  #envelope .lang-btn{position:absolute;top:1rem;right:1rem}
-  .env{position:relative;width:min(82vw,360px);aspect-ratio:3/2;perspective:1200px}
-  .env-back{position:absolute;inset:0;background:#efdcd8;border-radius:6px;box-shadow:0 24px 50px -28px rgba(59,42,43,.45)}
-  .env-card{position:absolute;left:6%;right:6%;top:7%;bottom:7%;z-index:2;background:var(--card);border-radius:4px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;border:1px solid var(--line);
-    transition:transform 1s cubic-bezier(.2,.8,.2,1) .7s}
-  .env-card .eyebrow{font-size:.62rem}
-  .env-card .n{font-family:var(--serif);font-size:clamp(1.5rem,6.5vw,2rem);color:var(--ink);font-weight:500;line-height:1.2}
-  .env-pocket{position:absolute;inset:0;z-index:3;border-radius:6px;background:#f5e6e3;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
-  .env-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:top;background:#ead3cf;
-    clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s ease .2s, z-index 0s .6s}
-  .env-seal{position:absolute;left:50%;top:60%;z-index:5;width:var(--seal);height:var(--seal);margin:calc(var(--seal) / -2) 0 0 calc(var(--seal) / -2);border-radius:50%;--seal:clamp(88px,29vw,112px);
-    display:grid;place-items:center;background:var(--rose);color:#fff;font:italic 600 clamp(1.2rem,5vw,1.5rem) 'Cormorant Garamond',serif;letter-spacing:.01em;
-    box-shadow:0 4px 10px rgba(59,42,43,.25), inset 0 0 0 3px rgba(255,255,255,.18);transition:opacity .3s ease}
-  .env-btn{margin-top:0}
-  #envelope.open .env-seal{opacity:0}
-  #envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
-  #envelope.open .env-card{transform:translateY(-42%)}
-  #envelope.open .env-btn{visibility:hidden}
-  @media (prefers-reduced-motion:reduce){ #envelope,#envelope *{transition:none !important} }
+  #envelope{position:fixed;inset:0;z-index:50;contain:strict;cursor:pointer;perspective:1800px;perspective-origin:50% 50%;
+    -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  .flap{position:absolute;inset:0;background-color:#f3e5e1;will-change:transform,opacity;backface-visibility:visible;
+    animation-duration:2s;animation-timing-function:cubic-bezier(.45,.05,.25,1);animation-fill-mode:both}
+  /* each flap is a triangle from one edge to the centre; slightly different shades read as folds */
+  .flap-left  {clip-path:polygon(0 0,50% 50%,0 100%);transform-origin:0 50%;background-color:#f1e1dc}
+  .flap-right {clip-path:polygon(100% 0,50% 50%,100% 100%);transform-origin:100% 50%;background-color:#f1e1dc}
+  .flap-bottom{clip-path:polygon(0 100%,50% 50%,100% 100%);transform-origin:50% 100%;background-color:#f6ebe8}
+  .flap-top   {clip-path:polygon(0 0,100% 0,50% 50%);transform-origin:50% 0;background-color:#ecd7d2}
+  /* soft crease shading toward the centre */
+  .flap::after{content:'';position:absolute;inset:0;pointer-events:none}
+  .flap-top::after   {background:linear-gradient(to bottom,rgba(255,255,255,0) 30%,rgba(148,83,90,.10) 50%)}
+  .flap-bottom::after{background:linear-gradient(to top,rgba(255,255,255,.25) 0%,rgba(148,83,90,.06) 50%)}
+  .flap-left::after  {background:linear-gradient(to right,rgba(255,255,255,0) 20%,rgba(148,83,90,.07) 50%)}
+  .flap-right::after {background:linear-gradient(to left,rgba(255,255,255,0) 20%,rgba(148,83,90,.07) 50%)}
+  /* wax seal */
+  .seal{position:absolute;left:50%;top:50%;z-index:5;width:var(--seal);height:var(--seal);margin:calc(var(--seal) / -2) 0 0 calc(var(--seal) / -2);
+    --seal:clamp(104px,30vw,136px);border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#b06a72 0%,var(--rose) 45%,#7a3f46 100%);
+    box-shadow:0 10px 22px -8px rgba(59,42,43,.55), inset 0 0 0 5px rgba(255,255,255,.08), inset 0 0 0 7px rgba(158,122,44,.55), inset 0 2px 6px rgba(255,255,255,.25);
+    color:#fff3e6;font:italic 600 clamp(1.25rem,5.2vw,1.6rem) 'Cormorant Garamond',serif;letter-spacing:.02em;text-shadow:0 1px 1px rgba(59,42,43,.35);
+    transition:transform 1s cubic-bezier(.35,0,.25,1), opacity .9s ease;will-change:transform,opacity}
+  .seal::before{content:'';position:absolute;inset:12px;border-radius:50%;border:1px solid rgba(255,236,210,.45)}
+  .env-open{position:absolute;left:50%;bottom:1.5rem;z-index:6;transform:translateX(-50%);margin:0;opacity:0;pointer-events:none}
+  .env-open:focus-visible{opacity:1;pointer-events:auto}
+  /* opening */
+  #envelope.open{cursor:default}
+  #envelope.open .seal{transform:translateY(-14px) scale(1.12);opacity:0}
+  #envelope.open .flap-top   {animation-name:openTop;   animation-delay:.6s}
+  #envelope.open .flap-left  {animation-name:openLeft;  animation-delay:1.2s}
+  #envelope.open .flap-right {animation-name:openRight; animation-delay:1.8s}
+  #envelope.open .flap-bottom{animation-name:openBottom;animation-delay:2.4s}
+  @keyframes openTop   {0%{transform:rotateX(0);opacity:1}80%{opacity:1}100%{transform:rotateX(178deg);opacity:0}}
+  @keyframes openBottom{0%{transform:rotateX(0);opacity:1}80%{opacity:1}100%{transform:rotateX(-178deg);opacity:0}}
+  @keyframes openLeft  {0%{transform:rotateY(0);opacity:1}80%{opacity:1}100%{transform:rotateY(-178deg);opacity:0}}
+  @keyframes openRight {0%{transform:rotateY(0);opacity:1}80%{opacity:1}100%{transform:rotateY(178deg);opacity:0}}
+  #envelope.done{visibility:hidden}
+  @media (prefers-reduced-motion:reduce){
+    #envelope.open .flap{animation:none;opacity:0;transition:opacity .4s ease}
+    .seal{transition:opacity .3s ease}
+  }
 
   /* ---------- finishing touches (deliberately light) ---------- */
   /* paper texture */
-  body,#envelope,#loader{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  body,.flap,#loader{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
   /* gold foil: names + blessing */
   .foil{background-image:linear-gradient(100deg,#7a5a1e 0%,var(--gold) 28%,#7f6026 50%,var(--gold) 72%,#7a5a1e 100%);background-size:220% 100%;background-position:0 0;
@@ -259,21 +279,13 @@
 </head>
 <body>
 <div id="loader" aria-hidden="true"><img src="assets/ganesh-gold.png" alt="" width="62" height="90"><span class="loader-line"></span></div>
-<div id="envelope" role="dialog" aria-modal="true" aria-labelledby="env-title">
-  <button type="button" class="lang-btn" data-lang-toggle></button>
-  <div class="blessing">
-    <img src="assets/ganesh-gold.png" alt="Lord Ganesha" data-i18n-alt="ganeshAlt" width="41" height="60">
-    <p class="shloka" lang="hi">॥ श्री गणेशाय नमः ॥</p>
-  </div>
-  <p class="eyebrow" id="env-title" data-i18n="envTitle">You're invited</p>
-  <div class="env" aria-hidden="true">
-    <div class="env-back"></div>
-    <div class="env-card"><span class="eyebrow" data-i18n="envJubilee">Silver Jubilee</span><span class="n" data-i18n="envNames">Sudhir &amp; Sunayna</span></div>
-    <div class="env-pocket"></div>
-    <div class="env-flap"></div>
-    <div class="env-seal">Dhiraina</div>
-  </div>
-  <button type="button" class="btn env-btn" id="env-open" data-i18n="envOpen">Open invitation</button>
+<div id="envelope" role="dialog" aria-modal="true" aria-label="Invitation">
+  <div class="flap flap-left" aria-hidden="true"></div>
+  <div class="flap flap-right" aria-hidden="true"></div>
+  <div class="flap flap-bottom" aria-hidden="true"></div>
+  <div class="flap flap-top" aria-hidden="true"></div>
+  <div class="seal" aria-hidden="true">Dhiraina</div>
+  <button type="button" class="btn env-open" id="env-open" data-i18n="envOpen">Open invitation</button>
 </div>
 
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -400,9 +412,6 @@
   const HI = {
     docTitle: 'सुधीर एवं सुनयना · रजत जयंती',
     ganeshAlt: 'भगवान गणेश',
-    envTitle: 'आप सादर आमंत्रित हैं',
-    envJubilee: 'रजत जयंती',
-    envNames: 'सुधीर एवं सुनयना',
     envOpen: 'निमंत्रण खोलें',
     skip: 'मुख्य सामग्री पर जाएँ',
     monoLabel: 'Dhiraina — सुधीर एवं सुनयना, ऊपर जाएँ',
@@ -515,15 +524,21 @@
     envelope.classList.add('open');
     // Music starts with this tap (browsers don't allow sound before the first tap). "Pause music" stops it.
     if (!Music.on) { Music.toggle(); renderMusicBtn(); }
-    setTimeout(() => {
-      envelope.classList.add('done');
+    // Only the flaps move while it opens (transform + opacity, run by the GPU at full frame rate).
+    // The page wakes up (unlock, gold shimmer, fade-ins) once the last fold has finished.
+    const lastFlap = envelope.querySelector('.flap-bottom');
+    let woken = false;
+    const wake = () => {
+      if (woken) return; woken = true;
+      envelope.classList.add('done'); envelope.hidden = true;
       document.body.classList.remove('locked');
       behind.forEach(el => el.inert = false);
       document.getElementById('title').focus({ preventScroll: true });
       document.body.classList.add('opened');
       startReveal();
-      setTimeout(() => envelope.hidden = true, still ? 0 : 900);
-    }, still ? 0 : 1900);
+    };
+    if (still) setTimeout(wake, 450);
+    else { lastFlap.addEventListener('animationend', wake, { once: true }); setTimeout(wake, 4800); }   // fallback
   }
   envelope.addEventListener('click', openEnvelope);
 
