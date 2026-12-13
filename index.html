@@ -63,14 +63,21 @@
   /* header */
   .site-header{border-bottom:1px solid var(--line)}
   .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:64px;max-width:1080px}
-  .mono{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+  .mono{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.1rem;line-height:1.1;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:.03em;white-space:nowrap}
   .head-right{display:flex;align-items:center;gap:1rem}
   .nav{display:flex;gap:1rem;list-style:none}
   .nav a{font-size:.95rem;color:var(--body);text-decoration:none;display:inline-block;padding:.6rem 0;border-bottom:1px solid transparent}
   .nav a:hover{border-bottom-color:var(--body)}
   .lang-btn{min-height:36px;padding:.25rem .8rem;border:1px solid var(--rose);border-radius:999px;background:transparent;color:var(--rose);font-weight:500;font-size:.9rem;cursor:pointer;white-space:nowrap}
   .lang-btn:hover{background:var(--rose);color:#fff}
-  @media (max-width:420px){ .nav{gap:.6rem} .nav a{font-size:.82rem} .head-right{gap:.6rem} .mono{font-size:1.2rem} .site-header .lang-btn{padding:.2rem .6rem;font-size:.82rem} }
+  @media (max-width:600px){
+    /* phones: name + language on the first row, section links on a second row */
+    .site-header .container{flex-wrap:wrap;row-gap:0;padding-top:.6rem}
+    .head-right{display:contents}
+    .site-header nav{order:3;width:100%;border-top:1px solid var(--line);margin-top:.5rem}
+    .nav{justify-content:center;gap:1.75rem}
+    .mono{font-size:1.9rem}
+  }
 
   /* hero */
   .hero{text-align:center;padding:3.5rem 0 2.5rem}
@@ -164,8 +171,8 @@
   .env-pocket{position:absolute;inset:0;z-index:3;border-radius:6px;background:#f5e6e3;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
   .env-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:top;background:#ead3cf;
     clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s ease .2s, z-index 0s .6s}
-  .env-seal{position:absolute;left:50%;top:60%;z-index:5;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
-    display:grid;place-items:center;background:var(--rose);color:#fff;font:italic 600 1.05rem 'Cormorant Garamond',serif;letter-spacing:.01em;
+  .env-seal{position:absolute;left:50%;top:60%;z-index:5;width:var(--seal);height:var(--seal);margin:calc(var(--seal) / -2) 0 0 calc(var(--seal) / -2);border-radius:50%;--seal:clamp(88px,29vw,112px);
+    display:grid;place-items:center;background:var(--rose);color:#fff;font:italic 600 clamp(1.2rem,5vw,1.5rem) 'Cormorant Garamond',serif;letter-spacing:.01em;
     box-shadow:0 4px 10px rgba(59,42,43,.25), inset 0 0 0 3px rgba(255,255,255,.18);transition:opacity .3s ease}
   .env-btn{margin-top:0}
   #envelope.open .env-seal{opacity:0}
@@ -424,6 +431,8 @@
   function openEnvelope(){
     if (envelope.classList.contains('open')) return;
     envelope.classList.add('open');
+    // Music starts with this tap (browsers don't allow sound before the first tap). "Pause music" stops it.
+    if (!Music.on) { Music.toggle(); renderMusicBtn(); }
     setTimeout(() => {
       envelope.classList.add('done');
       document.body.classList.remove('locked');
