@@ -133,6 +133,19 @@
   .grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
   .grid .photo{aspect-ratio:4/5}
 
+  /* photos pop out a little on hover (on phones: a gentle lift while pressed) */
+  .hero-photo,.grid .photo{transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s ease}
+  .photo img{transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+  @media (hover:hover){
+    .grid .photo:hover{transform:translateY(-6px) scale(1.06);box-shadow:0 16px 30px -12px rgba(59,42,43,.45);z-index:2}
+    .hero-photo:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 22px 40px -16px rgba(59,42,43,.45)}
+    .photo:hover img{transform:scale(1.05)}
+  }
+  @media (hover:none){
+    .grid .photo:active,.hero-photo:active{transform:scale(1.04);box-shadow:0 14px 26px -12px rgba(59,42,43,.4)}
+  }
+  @media (prefers-reduced-motion:reduce){ .hero-photo,.grid .photo,.photo img{transition:none} .photo:hover,.photo:hover img,.photo:active{transform:none !important} }
+
   /* falling rose petals over the photos */
   .petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;border-radius:inherit}
   .petal{position:absolute;top:-8%;animation:fall linear infinite}
