@@ -70,7 +70,7 @@
   .nav a:hover{border-bottom-color:var(--body)}
   .lang-btn{min-height:36px;padding:.25rem .8rem;border:1px solid var(--rose);border-radius:999px;background:transparent;color:var(--rose);font-weight:500;font-size:.9rem;cursor:pointer;white-space:nowrap}
   .lang-btn:hover{background:var(--rose);color:#fff}
-  @media (max-width:420px){ .nav{gap:.75rem} .nav a{font-size:.88rem} .head-right{gap:.6rem} .mono{font-size:1.3rem} }
+  @media (max-width:420px){ .nav{gap:.6rem} .nav a{font-size:.82rem} .head-right{gap:.6rem} .mono{font-size:1.2rem} .site-header .lang-btn{padding:.2rem .6rem;font-size:.82rem} }
 
   /* hero */
   .hero{text-align:center;padding:3.5rem 0 2.5rem}
@@ -164,8 +164,8 @@
   .env-pocket{position:absolute;inset:0;z-index:3;border-radius:6px;background:#f5e6e3;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
   .env-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:top;background:#ead3cf;
     clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s ease .2s, z-index 0s .6s}
-  .env-seal{position:absolute;left:50%;top:60%;z-index:5;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;
-    display:grid;place-items:center;background:var(--rose);color:#fff;font:600 1.15rem 'Cormorant Garamond',serif;letter-spacing:.02em;
+  .env-seal{position:absolute;left:50%;top:60%;z-index:5;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+    display:grid;place-items:center;background:var(--rose);color:#fff;font:italic 600 1.05rem 'Cormorant Garamond',serif;letter-spacing:.01em;
     box-shadow:0 4px 10px rgba(59,42,43,.25), inset 0 0 0 3px rgba(255,255,255,.18);transition:opacity .3s ease}
   .env-btn{margin-top:0}
   #envelope.open .env-seal{opacity:0}
@@ -184,7 +184,7 @@
     <div class="env-card"><span class="eyebrow" data-i18n="envJubilee">Silver Jubilee</span><span class="n" data-i18n="envNames">Sudhir &amp; Sunayna</span></div>
     <div class="env-pocket"></div>
     <div class="env-flap"></div>
-    <div class="env-seal">S&amp;S</div>
+    <div class="env-seal">Dhiraina</div>
   </div>
   <button type="button" class="btn env-btn" id="env-open" data-i18n="envOpen">Open invitation</button>
 </div>
@@ -193,7 +193,7 @@
 
 <header class="site-header">
   <div class="container">
-    <a class="mono" href="#top" data-i18n-aria="monoLabel" aria-label="S &amp; S — Sudhir and Sunayna, back to top">S&nbsp;&amp;&nbsp;S</a>
+    <a class="mono" href="#top" data-i18n-aria="monoLabel" aria-label="Dhiraina — Sudhir and Sunayna, back to top">Dhiraina</a>
     <div class="head-right">
       <nav data-i18n-aria="navLabel" aria-label="Sections">
         <ul class="nav">
@@ -314,7 +314,7 @@
     envNames: 'सुधीर एवं सुनयना',
     envOpen: 'निमंत्रण खोलें',
     skip: 'मुख्य सामग्री पर जाएँ',
-    monoLabel: 'S & S — सुधीर एवं सुनयना, ऊपर जाएँ',
+    monoLabel: 'Dhiraina — सुधीर एवं सुनयना, ऊपर जाएँ',
     navLabel: 'अनुभाग',
     navDetails: 'विवरण', navGallery: 'गैलरी', navContact: 'संपर्क',
     heroEyebrow: 'रजत जयंती · साथ के 25 वर्ष',
