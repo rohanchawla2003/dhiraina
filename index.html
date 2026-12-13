@@ -5,16 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sudhir &amp; Sunayna · Silver Jubilee</title>
 <meta name="description" content="Sudhir & Sunayna invite you to celebrate their Silver Jubilee — Wednesday, 17 February 2027, 6:00 PM, Pallavi Grand Hotel.">
+<!-- Link preview (WhatsApp, Facebook, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudhir & Sunayna · Silver Jubilee">
+<meta property="og:url" content="https://rohanchawla2003.github.io/silver-jubilee/">
 <meta property="og:title" content="Sudhir & Sunayna · Silver Jubilee">
-<meta property="og:description" content="25 years together · Wednesday, 17 February 2027 · 6:00 PM · Pallavi Grand Hotel">
-<meta property="og:image" content="photos/hero.jpg">
+<meta property="og:description" content="You're invited! 25 years together · Wednesday, 17 February 2027 · 6:00 PM · Pallavi Grand Hotel">
+<meta property="og:image" content="https://rohanchawla2003.github.io/silver-jubilee/photos/og.jpg">
+<meta property="og:image:secure_url" content="https://rohanchawla2003.github.io/silver-jubilee/photos/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sudhir and Sunayna — Silver Jubilee invitation, 17 February 2027">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbf5f3">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
-  /* Calm, minimal, no animation. All text colours meet WCAG AA on their backgrounds. */
+  /* Calm, minimal. All text colours meet WCAG AA on their backgrounds. */
   :root{
     /* Blush & Rose */
     --bg:#fbf5f3;      /* soft blush white */
@@ -25,13 +36,15 @@
     --rose:#94535a;    /* dusty rose accent, 5.3:1 */
     --line:#ecdcd8;
     --photo:#f1e4e1;
-    --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-    --sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+    /* Latin fonts first; Devanagari glyphs fall through to the Hindi fonts */
+    --serif:'Cormorant Garamond','Tiro Devanagari Hindi',Georgia,serif;
+    --sans:'Jost','Mukta',system-ui,-apple-system,'Segoe UI',sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--body);font-family:var(--sans);font-size:1.0625rem;line-height:1.75;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
   a{color:inherit}
+  button{font:inherit}
   :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   [tabindex="-1"]:focus{outline:none}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -43,14 +56,21 @@
 
   h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);line-height:1.15}
   .eyebrow{font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--rose)}
+  /* Devanagari must not be letter-spaced (it breaks the joined letters) */
+  html[lang="hi"] .eyebrow, html[lang="hi"] .card h3{letter-spacing:0;font-size:.95rem}
+  html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] .big, html[lang="hi"] .sign, html[lang="hi"] .names{line-height:1.45}
 
   /* header */
   .site-header{border-bottom:1px solid var(--line)}
-  .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;max-width:1080px}
-  .mono{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:.02em}
-  .nav{display:flex;gap:1.5rem;list-style:none}
+  .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:64px;max-width:1080px}
+  .mono{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+  .head-right{display:flex;align-items:center;gap:1rem}
+  .nav{display:flex;gap:1rem;list-style:none}
   .nav a{font-size:.95rem;color:var(--body);text-decoration:none;display:inline-block;padding:.6rem 0;border-bottom:1px solid transparent}
   .nav a:hover{border-bottom-color:var(--body)}
+  .lang-btn{min-height:36px;padding:.25rem .8rem;border:1px solid var(--rose);border-radius:999px;background:transparent;color:var(--rose);font-weight:500;font-size:.9rem;cursor:pointer;white-space:nowrap}
+  .lang-btn:hover{background:var(--rose);color:#fff}
+  @media (max-width:420px){ .nav{gap:.75rem} .nav a{font-size:.88rem} .head-right{gap:.6rem} .mono{font-size:1.3rem} }
 
   /* hero */
   .hero{text-align:center;padding:3.5rem 0 2.5rem}
@@ -84,8 +104,16 @@
   .card h3{font-family:var(--sans);font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--rose)}
   .card .big{font-family:var(--serif);font-size:1.75rem;color:var(--ink);font-weight:500;line-height:1.25;margin-top:.75rem}
   .card .small{color:var(--muted);margin-top:.25rem;flex:1}
-  .btn{display:inline-block;margin-top:1.5rem;padding:.75rem 1.6rem;min-height:44px;border:1px solid var(--rose);background:var(--rose);color:#fff;font:500 .9rem/1.5 var(--sans);letter-spacing:.06em;text-decoration:none;cursor:pointer}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1.5rem;padding:.75rem 1.6rem;min-height:44px;border:1px solid var(--rose);background:var(--rose);color:#fff;font:500 .9rem/1.5 var(--sans);letter-spacing:.06em;text-decoration:none;cursor:pointer}
   .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn.outline{background:transparent;color:var(--rose)}
+  .btn.outline:hover{background:var(--rose);color:#fff}
+  .btn svg{width:18px;height:18px;flex:none;fill:currentColor}
+
+  /* contact */
+  .contact-sub{margin-top:.75rem;color:var(--muted)}
+  .contact-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:1.75rem}
+  .contact-btns .btn{margin-top:0;min-width:230px;font-variant-numeric:tabular-nums}
 
   /* gallery */
   .gallery-wrap{position:relative;max-width:600px;margin:2rem auto 0}
@@ -101,24 +129,31 @@
   @keyframes fall{to{top:104%}}
   @keyframes sway{0%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--x)) rotate(170deg)}100%{transform:translateX(0) rotate(340deg)}}
   .no-petals .petals{display:none}
-  .petal-toggle{position:fixed;left:1rem;bottom:1rem;z-index:20;min-height:40px;padding:.45rem 1rem;border-radius:999px;cursor:pointer;
-    background:var(--card);color:var(--ink);border:1px solid var(--line);font:500 .8rem/1.4 var(--sans);box-shadow:0 2px 8px rgba(59,42,43,.08)}
-  .petal-toggle:hover{border-color:var(--rose)}
-  .petal-toggle[hidden]{display:none}
   @media (prefers-reduced-motion:reduce){ .petals{display:none} }
 
+  /* floating controls: music + petals */
+  .controls{position:fixed;left:1rem;bottom:1rem;z-index:20;display:flex;gap:.5rem;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:.45rem 1rem;border-radius:999px;cursor:pointer;
+    background:var(--card);color:var(--ink);border:1px solid var(--line);font:500 .8rem/1.4 var(--sans);box-shadow:0 2px 8px rgba(59,42,43,.08)}
+  .pill:hover{border-color:var(--rose)}
+  .pill[hidden]{display:none}
+  .pill svg{width:14px;height:14px;fill:var(--rose)}
+  .pill[aria-pressed="true"]{border-color:var(--rose)}
+
   /* footer */
-  footer{border-top:1px solid var(--line);padding:3rem 0 1.25rem;text-align:center}
+  footer{border-top:1px solid var(--line);padding:3rem 0 5.5rem;text-align:center}
   footer .names{font-family:var(--serif);font-size:1.75rem;color:var(--ink);font-weight:500}
   footer .date{color:var(--muted);margin-top:.25rem}
   .credit{text-align:right;margin-top:2.5rem;font-size:.85rem;color:var(--muted)}
   .credit strong{color:var(--ink);font-weight:500}
+
   /* ---------- envelope opening ---------- */
   html:not(.js) #envelope{display:none}
   body.locked{overflow:hidden}
   #envelope{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
     padding:2rem;background:var(--bg);text-align:center;cursor:pointer;transition:opacity .9s ease, visibility .9s ease}
   #envelope.done{opacity:0;visibility:hidden}
+  #envelope .lang-btn{position:absolute;top:1rem;right:1rem}
   .env{position:relative;width:min(82vw,360px);aspect-ratio:3/2;perspective:1200px}
   .env-back{position:absolute;inset:0;background:#efdcd8;border-radius:6px;box-shadow:0 24px 50px -28px rgba(59,42,43,.45)}
   .env-card{position:absolute;left:6%;right:6%;top:7%;bottom:7%;z-index:2;background:var(--card);border-radius:4px;
@@ -130,7 +165,7 @@
   .env-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:top;background:#ead3cf;
     clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s ease .2s, z-index 0s .6s}
   .env-seal{position:absolute;left:50%;top:60%;z-index:5;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;
-    display:grid;place-items:center;background:var(--rose);color:#fff;font:600 1.15rem var(--serif);letter-spacing:.02em;
+    display:grid;place-items:center;background:var(--rose);color:#fff;font:600 1.15rem 'Cormorant Garamond',serif;letter-spacing:.02em;
     box-shadow:0 4px 10px rgba(59,42,43,.25), inset 0 0 0 3px rgba(255,255,255,.18);transition:opacity .3s ease}
   .env-btn{margin-top:0}
   #envelope.open .env-seal{opacity:0}
@@ -142,77 +177,82 @@
 </head>
 <body>
 <div id="envelope" role="dialog" aria-modal="true" aria-labelledby="env-title">
-  <p class="eyebrow" id="env-title">You're invited</p>
+  <button type="button" class="lang-btn" data-lang-toggle></button>
+  <p class="eyebrow" id="env-title" data-i18n="envTitle">You're invited</p>
   <div class="env" aria-hidden="true">
     <div class="env-back"></div>
-    <div class="env-card"><span class="eyebrow">Silver Jubilee</span><span class="n">Sudhir &amp; Sunayna</span></div>
+    <div class="env-card"><span class="eyebrow" data-i18n="envJubilee">Silver Jubilee</span><span class="n" data-i18n="envNames">Sudhir &amp; Sunayna</span></div>
     <div class="env-pocket"></div>
     <div class="env-flap"></div>
     <div class="env-seal">S&amp;S</div>
   </div>
-  <button type="button" class="btn env-btn" id="env-open">Open invitation</button>
+  <button type="button" class="btn env-btn" id="env-open" data-i18n="envOpen">Open invitation</button>
 </div>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="site-header">
   <div class="container">
-    <a class="mono" href="#top" aria-label="S &amp; S — Sudhir and Sunayna, back to top">S&nbsp;&amp;&nbsp;S</a>
-    <nav aria-label="Sections">
-      <ul class="nav">
-        <li><a href="#details">Details</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-      </ul>
-    </nav>
+    <a class="mono" href="#top" data-i18n-aria="monoLabel" aria-label="S &amp; S — Sudhir and Sunayna, back to top">S&nbsp;&amp;&nbsp;S</a>
+    <div class="head-right">
+      <nav data-i18n-aria="navLabel" aria-label="Sections">
+        <ul class="nav">
+          <li><a href="#details" data-i18n="navDetails">Details</a></li>
+          <li><a href="#gallery" data-i18n="navGallery">Gallery</a></li>
+          <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="lang-btn" data-lang-toggle></button>
+    </div>
   </div>
 </header>
 
 <main id="main">
   <div class="hero" id="top">
     <div class="container">
-      <p class="eyebrow">Silver Jubilee · 25 years together</p>
-      <h1 id="title" tabindex="-1">Sudhir <span class="amp">&amp;</span> Sunayna</h1>
-      <p class="lead">invite you to celebrate with them</p>
-      <p class="when">Wednesday, 17 February 2027 · 6:00 PM</p>
-      <p class="where">Pallavi Grand Hotel</p>
+      <p class="eyebrow" data-i18n="heroEyebrow">Silver Jubilee · 25 years together</p>
+      <h1 id="title" tabindex="-1" data-i18n="title">Sudhir <span class="amp">&amp;</span> Sunayna</h1>
+      <p class="lead" data-i18n="lead">invite you to celebrate with them</p>
+      <p class="when" data-i18n="when">Wednesday, 17 February 2027 · 6:00 PM</p>
+      <p class="where" data-i18n="where">Pallavi Grand Hotel</p>
       <p class="countdown" id="countdown" hidden></p>
     </div>
   </div>
 
   <div class="photo hero-photo">
     <p class="ph" aria-hidden="true">Main photo</p>
-    <img src="photos/hero.jpg" alt="Sudhir and Sunayna in formal navy outfits in front of a floral backdrop" onerror="this.remove()">
+    <img src="photos/hero.jpg" id="hero-img" alt="Sudhir and Sunayna in formal navy outfits in front of a floral backdrop" onerror="this.remove()">
     <div class="petals" data-count="9" aria-hidden="true"></div>
   </div>
 
   <section aria-labelledby="note-title">
     <div class="container center">
-      <p class="eyebrow">Our celebration</p>
-      <h2 id="note-title">Twenty-five years, together</h2>
+      <p class="eyebrow" data-i18n="noteEyebrow">Our celebration</p>
+      <h2 id="note-title" data-i18n="noteTitle">Twenty-five years, together</h2>
       <div class="prose">
-        <p>Twenty-five years ago we promised to walk through life side by side. Through every season, our love has only grown deeper.</p>
-        <p>We would be so happy to have you with us as we celebrate this milestone — an evening of dinner, music and memories.</p>
+        <p data-i18n="note1">Twenty-five years ago we promised to walk through life side by side. Through every season, our love has only grown deeper.</p>
+        <p data-i18n="note2">We would be so happy to have you with us as we celebrate this milestone — an evening of dinner, music and memories.</p>
       </div>
-      <p class="sign">Sudhir &amp; Sunayna</p>
+      <p class="sign" data-i18n="sign">Sudhir &amp; Sunayna</p>
     </div>
   </section>
 
   <section id="details" aria-labelledby="details-title">
     <div class="container center">
-      <p class="eyebrow">The details</p>
-      <h2 id="details-title">Join us</h2>
+      <p class="eyebrow" data-i18n="detailsEyebrow">The details</p>
+      <h2 id="details-title" data-i18n="detailsTitle">Join us</h2>
       <div class="cards">
         <div class="card">
-          <h3>When</h3>
-          <p class="big">Wednesday<br>17 February 2027</p>
-          <p class="small">6:00 PM onwards</p>
-          <button class="btn" id="cal" type="button">Add to calendar</button>
+          <h3 data-i18n="whenH">When</h3>
+          <p class="big" data-i18n="whenBig">Wednesday<br>17 February 2027</p>
+          <p class="small" data-i18n="whenSmall">6:00 PM onwards</p>
+          <button class="btn" id="cal" type="button" data-i18n="cal">Add to calendar</button>
         </div>
         <div class="card">
-          <h3>Where</h3>
-          <p class="big">Pallavi Grand<br>Hotel</p>
-          <p class="small">Dinner &amp; celebrations</p>
-          <a class="btn" href="https://maps.app.goo.gl/GRFztdz3LMmxfwHc6" target="_blank" rel="noopener">Get directions<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
+          <h3 data-i18n="whereH">Where</h3>
+          <p class="big" data-i18n="whereBig">Pallavi Grand<br>Hotel</p>
+          <p class="small" data-i18n="whereSmall">Dinner &amp; celebrations</p>
+          <a class="btn" href="https://maps.app.goo.gl/GRFztdz3LMmxfwHc6" target="_blank" rel="noopener" data-i18n="dir">Get directions<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
         </div>
       </div>
       <p class="sr-only" role="status" id="cal-status"></p>
@@ -221,11 +261,30 @@
 
   <section id="gallery" aria-labelledby="gallery-title">
     <div class="container wide center">
-      <p class="eyebrow">Gallery</p>
-      <h2 id="gallery-title">Through the years</h2>
+      <p class="eyebrow" data-i18n="galleryEyebrow">Gallery</p>
+      <h2 id="gallery-title" data-i18n="galleryTitle">Through the years</h2>
       <div class="gallery-wrap">
         <ul class="grid" id="grid"></ul>
         <div class="petals" data-count="12" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container center">
+      <p class="eyebrow" data-i18n="contactEyebrow">Contact</p>
+      <h2 id="contact-title" data-i18n="contactTitle">Get in touch</h2>
+      <p class="contact-sub" data-i18n="contactSub">For directions or any help, call or message us.</p>
+      <div class="contact-btns">
+        <a class="btn outline" href="tel:+917015018362">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          <span data-i18n="call1">Call · 70150 18362</span></a>
+        <a class="btn outline" href="tel:+917015979861">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          <span data-i18n="call2">Call · 70159 79861</span></a>
+        <a class="btn" id="wa" href="https://wa.me/919896324456" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.12-.56.12-.64.8-.78.97-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.35-.77-1.85s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.69 2.23.75 3.03.63a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .15-1.2c-.06-.11-.23-.17-.48-.29z"/></svg>
+          <span data-i18n="wa">WhatsApp · 98963 24456</span><span class="sr-only" data-i18n="newTab"> (opens in a new tab)</span></a>
       </div>
     </div>
   </section>
@@ -233,16 +292,130 @@
 
 <footer>
   <div class="container wide">
-    <p class="names">Sudhir &amp; Sunayna</p>
-    <p class="date">17 February 2027 · Pallavi Grand Hotel</p>
-    <p class="credit">Made with love by <strong>RoJha Solutions</strong></p>
+    <p class="names" data-i18n="footNames">Sudhir &amp; Sunayna</p>
+    <p class="date" data-i18n="footDate">17 February 2027 · Pallavi Grand Hotel</p>
+    <p class="credit" data-i18n="credit">Made with love by <strong>RoJha Solutions</strong></p>
   </div>
 </footer>
 
-<button type="button" class="petal-toggle" id="petal-toggle" hidden>Pause petals</button>
+<div class="controls">
+  <button type="button" class="pill" id="music-toggle" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 7 16V5l12-2v12.5a2.5 2.5 0 1 1-2-2.45V6.4L9 7.8z"/></svg>
+    <span id="music-label">Play music</span></button>
+  <button type="button" class="pill" id="petal-toggle" hidden>Pause petals</button>
+</div>
 
 <script>
-  // Envelope opening: page behind it is inert until opened
+  /* ================= Language (English / हिंदी) ================= */
+  const HI = {
+    docTitle: 'सुधीर एवं सुनयना · रजत जयंती',
+    envTitle: 'आप सादर आमंत्रित हैं',
+    envJubilee: 'रजत जयंती',
+    envNames: 'सुधीर एवं सुनयना',
+    envOpen: 'निमंत्रण खोलें',
+    skip: 'मुख्य सामग्री पर जाएँ',
+    monoLabel: 'S & S — सुधीर एवं सुनयना, ऊपर जाएँ',
+    navLabel: 'अनुभाग',
+    navDetails: 'विवरण', navGallery: 'गैलरी', navContact: 'संपर्क',
+    heroEyebrow: 'रजत जयंती · साथ के 25 वर्ष',
+    title: 'सुधीर <span class="amp">एवं</span> सुनयना',
+    lead: 'आपको इस शुभ अवसर पर सादर आमंत्रित करते हैं',
+    when: 'बुधवार, 17 फ़रवरी 2027 · शाम 6:00 बजे',
+    where: 'पल्लवी ग्रैंड होटल',
+    noteEyebrow: 'हमारा उत्सव',
+    noteTitle: 'पच्चीस वर्ष, एक साथ',
+    note1: 'पच्चीस वर्ष पहले हमने जीवन भर एक-दूसरे का साथ निभाने का वचन दिया था। हर मौसम के साथ हमारा प्रेम और भी गहरा होता गया।',
+    note2: 'इस विशेष पड़ाव का उत्सव आपके साथ मनाकर हमें अपार प्रसन्नता होगी — भोजन, संगीत और यादों से भरी एक शाम।',
+    sign: 'सुधीर एवं सुनयना',
+    detailsEyebrow: 'विवरण',
+    detailsTitle: 'हमारे साथ पधारें',
+    whenH: 'कब',
+    whenBig: 'बुधवार<br>17 फ़रवरी 2027',
+    whenSmall: 'शाम 6:00 बजे से',
+    cal: 'कैलेंडर में जोड़ें',
+    whereH: 'कहाँ',
+    whereBig: 'पल्लवी ग्रैंड<br>होटल',
+    whereSmall: 'रात्रिभोज एवं उत्सव',
+    dir: 'रास्ता देखें<span class="sr-only"> (Google Maps नए टैब में खुलेगा)</span>',
+    galleryEyebrow: 'गैलरी',
+    galleryTitle: 'वर्षों का सफ़र',
+    contactEyebrow: 'संपर्क',
+    contactTitle: 'संपर्क करें',
+    contactSub: 'रास्ते या किसी भी सहायता के लिए हमें कॉल या संदेश करें।',
+    call1: 'कॉल करें · 70150 18362',
+    call2: 'कॉल करें · 70159 79861',
+    wa: 'व्हाट्सऐप · 98963 24456',
+    newTab: ' (नए टैब में खुलेगा)',
+    footNames: 'सुधीर एवं सुनयना',
+    footDate: '17 फ़रवरी 2027 · पल्लवी ग्रैंड होटल',
+    credit: '<strong>RoJha Solutions</strong> द्वारा प्रेम से निर्मित',
+    // dynamic text
+    daysToGo: n => `${n} दिन शेष`, tomorrow: 'कल',
+    petalsPause: 'पंखुड़ियाँ रोकें', petalsShow: 'पंखुड़ियाँ दिखाएँ',
+    musicPlay: 'संगीत चलाएँ', musicPause: 'संगीत रोकें',
+    calGoogle: 'Google Calendar नए टैब में खुल गया।',
+    calFile: 'कैलेंडर फ़ाइल डाउनलोड हो गई। इवेंट जोड़ने के लिए इसे खोलें।',
+    waText: 'नमस्ते! सुधीर एवं सुनयना की रजत जयंती (17 फ़रवरी) के बारे में संदेश:',
+    photo: 'फ़ोटो',
+    heroAlt: 'फूलों की सजावट के सामने औपचारिक नीले परिधान में सुधीर और सुनयना',
+    alts: [
+      'घर पर साथ मुस्कुराते हुए सुधीर और सुनयना',
+      'पहाड़ों में हरे लॉन पर सुधीर और सुनयना, सुनयना के हाथ में फूलों वाला छाता',
+      'एक समारोह में फूलों से सजे मंच पर बैठे सुधीर और सुनयना',
+      'बैंगनी फूलों वाले जकरांडा पेड़ के नीचे सुधीर को पीछे से गले लगाती सुनयना',
+      'घर पर सुधीर और सुनयना, सुनयना के हाथ में लाल उपहार',
+      'चट्टान के पास बेंच पर साथ बैठे सुधीर और सुनयना'
+    ]
+  };
+  const EN = {
+    docTitle: document.title,
+    daysToGo: n => `${n} days to go`, tomorrow: 'Tomorrow',
+    petalsPause: 'Pause petals', petalsShow: 'Show petals',
+    musicPlay: 'Play music', musicPause: 'Pause music',
+    calGoogle: 'Google Calendar opened in a new tab.',
+    calFile: 'Calendar file downloaded. Open it to add the event.',
+    waText: "Hello! A message about Sudhir & Sunayna's Silver Jubilee (17 February):",
+    photo: 'Photo',
+    heroAlt: document.getElementById('hero-img')?.alt || '',
+    alts: [
+      'Sudhir and Sunayna smiling together at home',
+      'Sudhir and Sunayna on a lawn in the hills, Sunayna holding a floral umbrella',
+      'Sudhir and Sunayna seated on a flower-decorated stage at a celebration',
+      'Sunayna hugging Sudhir from behind under a flowering jacaranda tree',
+      'Sudhir and Sunayna at home, Sunayna holding a red gift',
+      'Sudhir and Sunayna sitting together on a bench by a rock face'
+    ]
+  };
+  // English text for static elements is read straight from the page
+  document.querySelectorAll('[data-i18n]').forEach(el => EN[el.dataset.i18n] = el.innerHTML);
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => EN[el.dataset.i18nAria] = el.getAttribute('aria-label'));
+
+  let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'en';
+  if (lang !== 'hi') lang = 'en';
+  const t = key => (lang === 'hi' ? HI : EN)[key];
+  const onLang = [];   // other parts of the page re-render their text here
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.title = t('docTitle');
+    document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = t(el.dataset.i18n));
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    document.querySelectorAll('[data-lang-toggle]').forEach(b => {
+      b.textContent = lang === 'hi' ? 'English' : 'हिंदी';
+      b.lang = lang === 'hi' ? 'en' : 'hi';
+    });
+    const hero = document.getElementById('hero-img'); if (hero) hero.alt = t('heroAlt');
+    document.getElementById('wa').href = 'https://wa.me/919896324456?text=' + encodeURIComponent(t('waText'));
+    onLang.forEach(fn => fn());
+  }
+  document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();                     // don't open the envelope
+    lang = lang === 'hi' ? 'en' : 'hi';
+    localStorage.setItem('lang', lang);
+    applyLang();
+  }));
+
+  /* ================= Envelope opening ================= */
   const envelope = document.getElementById('envelope');
   const behind = [...document.body.children].filter(el => el !== envelope && el.tagName !== 'SCRIPT');
   behind.forEach(el => el.inert = true);
@@ -261,27 +434,22 @@
   }
   envelope.addEventListener('click', openEnvelope);
 
-  // Gallery: photos/1.jpg … photos/6.jpg (a quiet placeholder shows until each photo exists)
+  /* ================= Gallery ================= */
   const grid = document.getElementById('grid');
-  const alts = [
-    'Sudhir and Sunayna smiling together at home',
-    'Sudhir and Sunayna on a lawn in the hills, Sunayna holding a floral umbrella',
-    'Sudhir and Sunayna seated on a flower-decorated stage at a celebration',
-    'Sunayna hugging Sudhir from behind under a flowering jacaranda tree',
-    'Sudhir and Sunayna at home, Sunayna holding a red gift',
-    'Sudhir and Sunayna sitting together on a bench by a rock face'
-  ];
   for (let i = 1; i <= 6; i++) {
     const li = document.createElement('li');
     li.className = 'photo';
-    li.innerHTML = `<p class="ph" aria-hidden="true">Photo ${i}</p>
-      <img src="photos/${i}.jpg" alt="${alts[i-1]}" loading="lazy" onerror="this.remove()">`;
+    li.innerHTML = `<p class="ph" aria-hidden="true"></p><img src="photos/${i}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
     grid.appendChild(li);
   }
+  onLang.push(() => grid.querySelectorAll('li').forEach((li, i) => {
+    li.querySelector('.ph').textContent = t('photo') + ' ' + (i + 1);
+    const img = li.querySelector('img'); if (img) img.alt = t('alts')[i];
+  }));
 
-  // Rose petals: few, small, slow. Off for reduced-motion users; pausable (WCAG 2.2.2).
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduceMotion) {
+  /* ================= Rose petals (pausable, off for reduced motion) ================= */
+  const petalBtn = document.getElementById('petal-toggle');
+  if (!still) {
     const rand = (a, b) => a + Math.random() * (b - a);
     document.querySelectorAll('.petals').forEach(layer => {
       for (let i = 0; i < +layer.dataset.count; i++) {
@@ -290,7 +458,7 @@
         const dur = rand(9, 15);
         p.style.left = rand(2, 94) + '%';
         p.style.animationDuration = dur + 's';
-        p.style.animationDelay = -rand(0, dur) + 's';          // already mid-fall on load
+        p.style.animationDelay = -rand(0, dur) + 's';
         const leaf = document.createElement('i');
         leaf.style.setProperty('--s', rand(7, 12) + 'px');
         leaf.style.setProperty('--x', rand(12, 30) * (Math.random() < .5 ? -1 : 1) + 'px');
@@ -299,22 +467,95 @@
         layer.appendChild(p);
       }
     });
-    const tog = document.getElementById('petal-toggle');
-    tog.hidden = false;
-    tog.addEventListener('click', () => {
-      const off = document.body.classList.toggle('no-petals');
-      tog.textContent = off ? 'Show petals' : 'Pause petals';
-    });
+    petalBtn.hidden = false;
+    petalBtn.addEventListener('click', () => { document.body.classList.toggle('no-petals'); renderPetalBtn(); });
   }
+  const renderPetalBtn = () => petalBtn.textContent = t(document.body.classList.contains('no-petals') ? 'petalsShow' : 'petalsPause');
+  onLang.push(renderPetalBtn);
 
-  // Days to go (plain text, no ticking)
+  /* ================= Background music (only on tap) =================
+     If you add music/song.mp3 it is used; otherwise a soft piano loop is
+     generated in the browser (no copyright issues). */
+  const Music = (() => {
+    let ctx, out, timer, next = 0, step = 0, audio = null, mode = null, on = false;
+    const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+    const beat = 60 / 66;                      // 66 BPM, gentle
+    // D – Bm – G – A  (root, fifth, octave, third, fifth-up)
+    const chords = [[50,57,62,66,69],[47,54,59,62,66],[43,50,55,59,62],[45,52,57,61,64]];
+    const arp = [0,1,2,3,4,3,2,1];
+    function setup(){
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
+      const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 2600;
+      // simple hall reverb from decaying noise
+      const len = ctx.sampleRate * 3, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+      const verb = ctx.createConvolver(); verb.buffer = ir;
+      const wet = ctx.createGain(); wet.gain.value = .35;
+      tone.connect(out); tone.connect(verb); verb.connect(wet); wet.connect(out);
+      Music.bus = tone;
+    }
+    function note(m, time, vel, len){
+      const f = mtof(m), g = ctx.createGain();
+      g.gain.setValueAtTime(0, time);
+      g.gain.linearRampToValueAtTime(vel, time + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, time + len);
+      g.connect(Music.bus);
+      [[1, 1], [2, .22], [3, .06]].forEach(([h, a]) => {      // piano-ish partials
+        const o = ctx.createOscillator(), og = ctx.createGain();
+        o.frequency.value = f * h; og.gain.value = a;
+        o.connect(og).connect(g); o.start(time); o.stop(time + len + .05);
+      });
+    }
+    function schedule(){
+      while (next < ctx.currentTime + .5) {
+        const ch = chords[Math.floor(step / 8) % 4], s = step % 8;
+        if (s === 0) note(ch[0] - 12, next, .16, beat * 4);               // soft bass
+        note(ch[arp[s]] + 12, next, s === 0 ? .09 : .06, beat * 2.6);     // arpeggio
+        if ((s === 0 || s === 4) && Math.random() < .6)                   // occasional high bell
+          note(ch[1 + Math.floor(Math.random() * 4)] + 24, next, .03, beat * 3);
+        next += beat / 2; step++;
+      }
+    }
+    function fade(to, secs){ const n = ctx.currentTime; out.gain.cancelScheduledValues(n); out.gain.setValueAtTime(out.gain.value, n); out.gain.linearRampToValueAtTime(to, n + secs); }
+    function startSynth(){
+      ctx.resume(); next = Math.max(next, ctx.currentTime + .05);
+      fade(.55, 2); clearInterval(timer); timer = setInterval(schedule, 100); schedule();
+    }
+    function play(){
+      if (mode === null) {
+        setup(); ctx.resume();                   // unlock audio inside the tap (needed on iPhone)
+        mode = 'trying';
+        audio = new Audio('music/song.mp3'); audio.loop = true; audio.volume = .6;
+        audio.play()
+          .then(() => { mode = 'file'; ctx.suspend(); if (!on) audio.pause(); })
+          .catch(() => { audio = null; mode = 'synth'; if (on) startSynth(); });
+        return;
+      }
+      if (mode === 'file') audio.play();
+      else if (mode === 'synth') startSynth();
+    }
+    function pause(){
+      if (mode === 'file') audio.pause();
+      else if (mode === 'synth') { fade(0, .4); clearInterval(timer); setTimeout(() => { if (!on) ctx.suspend(); }, 450); }
+    }
+    return { toggle(){ on = !on; on ? play() : pause(); return on; }, get on(){ return on; } };
+  })();
+  const musicBtn = document.getElementById('music-toggle');
+  const renderMusicBtn = () => { document.getElementById('music-label').textContent = t(Music.on ? 'musicPause' : 'musicPlay'); musicBtn.setAttribute('aria-pressed', Music.on); };
+  musicBtn.addEventListener('click', () => { Music.toggle(); renderMusicBtn(); });
+  onLang.push(renderMusicBtn);
+
+  /* ================= Days to go ================= */
   const target = Date.parse('2027-02-17T18:00:00+05:30');
-  const days = Math.ceil((target - Date.now()) / 864e5);
   const cd = document.getElementById('countdown');
-  if (days > 1) { cd.textContent = days + ' days to go'; cd.hidden = false; }
-  else if (days === 1) { cd.textContent = 'Tomorrow'; cd.hidden = false; }
+  onLang.push(() => {
+    const days = Math.ceil((target - Date.now()) / 864e5);
+    if (days > 1) { cd.textContent = t('daysToGo')(days); cd.hidden = false; }
+    else if (days === 1) { cd.textContent = t('tomorrow'); cd.hidden = false; }
+  });
 
-  // Add to calendar
+  /* ================= Add to calendar ================= */
   const EVT = {
     title: "Sudhir & Sunayna's Silver Jubilee",
     details: 'Celebrating 25 years together. Directions: https://maps.app.goo.gl/GRFztdz3LMmxfwHc6',
@@ -327,10 +568,10 @@
       window.open('https://calendar.google.com/calendar/render?action=TEMPLATE'
         + '&text=' + encodeURIComponent(EVT.title) + '&dates=' + EVT.start + '/' + EVT.end
         + '&details=' + encodeURIComponent(EVT.details) + '&location=' + encodeURIComponent(EVT.location), '_blank', 'noopener');
-      status.textContent = 'Google Calendar opened in a new tab.';
+      status.textContent = t('calGoogle');
       return;
     }
-    const esc = t => t.replace(/[,;\\]/g, '\\$&');
+    const esc = s => s.replace(/[,;\\]/g, '\\$&');
     const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RoJha Solutions//Silver Jubilee//EN','METHOD:PUBLISH','BEGIN:VEVENT',
       'UID:sudhir-sunayna-silver-jubilee-20270217@rojha',
       'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
@@ -342,8 +583,10 @@
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
     a.download = 'Sudhir-Sunayna-Silver-Jubilee.ics';
     document.body.appendChild(a); a.click(); a.remove();
-    status.textContent = 'Calendar file downloaded. Open it to add the event.';
+    status.textContent = t('calFile');
   });
+
+  applyLang();
 </script>
 </body>
 </html>
