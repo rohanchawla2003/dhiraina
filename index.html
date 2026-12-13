@@ -35,6 +35,8 @@
     --rose:#94535a;    /* dusty rose accent, 5.3:1 */
     --line:#ecdcd8;
     --photo:#f1e4e1;
+    --gold:#9e7a2c;    /* foil gold, >=3.2:1 even on the darkest paper grain (large text only) */
+    --gold-ink:#7f6026;/* gold for small text, 5:1 */
     /* Latin fonts first; Devanagari glyphs fall through to the Hindi fonts */
     --serif:'Cormorant Garamond','Tiro Devanagari Hindi',Georgia,serif;
     --sans:'Jost','Mukta',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -102,8 +104,8 @@
   .hero-photo{aspect-ratio:4/5;width:min(68vw,320px);margin:0 auto;border-radius:12px}
 
   /* sections */
-  section{padding:4.5rem 0}
-  section + section{border-top:1px solid var(--line)}
+  section{padding:4rem 0}
+  section + section{position:relative}
   .center{text-align:center}
   h2{font-size:clamp(2rem,7vw,2.6rem);margin-top:.5rem}
   .prose{max-width:560px;margin:1.25rem auto 0}
@@ -130,21 +132,8 @@
 
   /* gallery */
   .gallery-wrap{position:relative;max-width:600px;margin:2rem auto 0}
-  .grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+  .grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem .9rem;padding:.4rem}
   .grid .photo{aspect-ratio:4/5}
-
-  /* photos pop out a little on hover (on phones: a gentle lift while pressed) */
-  .hero-photo,.grid .photo{transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s ease}
-  .photo img{transition:transform .6s cubic-bezier(.2,.8,.3,1)}
-  @media (hover:hover){
-    .grid .photo:hover{transform:translateY(-6px) scale(1.06);box-shadow:0 16px 30px -12px rgba(59,42,43,.45);z-index:2}
-    .hero-photo:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 22px 40px -16px rgba(59,42,43,.45)}
-    .photo:hover img{transform:scale(1.05)}
-  }
-  @media (hover:none){
-    .grid .photo:active,.hero-photo:active{transform:scale(1.04);box-shadow:0 14px 26px -12px rgba(59,42,43,.4)}
-  }
-  @media (prefers-reduced-motion:reduce){ .hero-photo,.grid .photo,.photo img{transition:none} .photo:hover,.photo:hover img,.photo:active{transform:none !important} }
 
   /* falling rose petals over the photos */
   .petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;border-radius:inherit}
@@ -167,7 +156,7 @@
   .pill[aria-pressed="true"]{border-color:var(--rose)}
 
   /* footer */
-  footer{border-top:1px solid var(--line);padding:3rem 0 5.5rem;text-align:center}
+  footer{position:relative;padding:3rem 0 5.5rem;text-align:center}
   footer .names{font-family:var(--serif);font-size:1.75rem;color:var(--ink);font-weight:500}
   footer .date{color:var(--muted);margin-top:.25rem}
   .credit{text-align:right;margin-top:2.5rem;font-size:.85rem;color:var(--muted)}
@@ -199,13 +188,81 @@
   #envelope.open .env-card{transform:translateY(-42%)}
   #envelope.open .env-btn{visibility:hidden}
   @media (prefers-reduced-motion:reduce){ #envelope,#envelope *{transition:none !important} }
+
+  /* ---------- finishing touches (deliberately light) ---------- */
+  /* paper texture */
+  body,#envelope,#loader{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* gold foil: names + blessing */
+  .foil{background-image:linear-gradient(100deg,#7a5a1e 0%,var(--gold) 28%,#7f6026 50%,var(--gold) 72%,#7a5a1e 100%);background-size:220% 100%;background-position:0 0;
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .foil .amp{color:var(--rose);-webkit-text-fill-color:var(--rose)}
+  body.opened .hero .foil{animation:foil 2.8s ease .3s 1 both}
+  @keyframes foil{from{background-position:100% 0}to{background-position:0 0}}
+  .shloka{color:var(--gold-ink)}
+
+  /* ornamental divider between sections (replaces the plain line, no extra space) */
+  section + section::before,footer::before{content:"";position:absolute;top:-9px;left:50%;width:170px;height:18px;margin-left:-85px;
+    background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 180 20%22 fill=%22none%22 stroke-linecap=%22round%22%3E%3Cdefs%3E%3ClinearGradient id=%22a%22 gradientUnits=%22userSpaceOnUse%22 x1=%224%22 x2=%2270%22 y1=%220%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23b08d4a%22 stop-opacity=%220%22/%3E%3Cstop offset=%221%22 stop-color=%22%23b08d4a%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22b%22 gradientUnits=%22userSpaceOnUse%22 x1=%22176%22 x2=%22110%22 y1=%220%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23b08d4a%22 stop-opacity=%220%22/%3E%3Cstop offset=%221%22 stop-color=%22%23b08d4a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M4 10H72%22 stroke=%22url(%23a)%22/%3E%3Cpath d=%22M108 10H176%22 stroke=%22url(%23b)%22/%3E%3Cg stroke=%22%23b08d4a%22 stroke-width=%221%22 fill=%22%23b08d4a%22 fill-opacity=%22.15%22%3E%3Cpath d=%22M73 10 C77 5 83 5 85 10 C83 15 77 15 73 10Z%22/%3E%3Cpath d=%22M107 10 C103 5 97 5 95 10 C97 15 103 15 107 10Z%22/%3E%3C/g%3E%3Ccircle cx=%2290%22 cy=%2210%22 r=%222.8%22 fill=%22%23c27f88%22/%3E%3Ccircle cx=%2290%22 cy=%2210%22 r=%225.2%22 stroke=%22%23c27f88%22 stroke-width=%22.8%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+
+  /* floral corners: hero + detail cards */
+  .hero{position:relative}
+  .hero::before,.hero::after,.card::before,.card::after{content:"";position:absolute;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22 fill=%22none%22 stroke=%22%23b08d4a%22 stroke-width=%221.1%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M6 114 C8 70 30 30 114 6%22/%3E%3Cg fill=%22%23b08d4a%22 fill-opacity=%22.14%22%3E%3Cpath d=%22M0 0 C4 -5 11 -5 14 0 C11 5 4 5 0 0Z%22 transform=%22translate(9 96) rotate(15)%22/%3E%3Cpath d=%22M0 0 C4 -5 11 -5 14 0 C11 5 4 5 0 0Z%22 transform=%22translate(12 80) rotate(-20)%22/%3E%3Cpath d=%22M0 0 C4 -5 11 -5 14 0 C11 5 4 5 0 0Z%22 transform=%22translate(48 34) rotate(-110)%22/%3E%3Cpath d=%22M0 0 C4 -5 11 -5 14 0 C11 5 4 5 0 0Z%22 transform=%22translate(62 27) rotate(20)%22/%3E%3Cpath d=%22M0 0 C4 -5 11 -5 14 0 C11 5 4 5 0 0Z%22 transform=%22translate(84 15) rotate(-130)%22/%3E%3C/g%3E%3Cg stroke=%22%23c27f88%22 stroke-width=%221.15%22 transform=%22translate(28 52)%22%3E%3Ccircle r=%228.5%22 fill=%22%23fbf5f3%22/%3E%3Ccircle r=%228.5%22 fill=%22%23c27f88%22 fill-opacity=%22.12%22/%3E%3Cpath d=%22M0 0 C2.5 -1.5 4 1 2.5 3 C0.5 5 -3.5 3.5 -3.5 0 C-3.5 -4 1 -6 4.5 -4 C8 -2 7.5 3.5 4.5 6%22/%3E%3C/g%3E%3Ccircle cx=%22114%22 cy=%226%22 r=%222%22 fill=%22%23c27f88%22 stroke=%22none%22/%3E%3Ccircle cx=%226%22 cy=%22114%22 r=%222%22 fill=%22%23c27f88%22 stroke=%22none%22/%3E%3C/svg%3E") center/contain no-repeat;opacity:.6}
+  .hero::before,.hero::after{top:.75rem;width:clamp(64px,15vw,120px);aspect-ratio:1}
+  .hero::before{left:.75rem;transform:scaleY(-1)}
+  .hero::after{right:.75rem;transform:scale(-1,-1)}
+  .card{position:relative}
+  .card::before,.card::after{width:48px;aspect-ratio:1;opacity:.55}
+  .card::before{top:6px;left:6px;transform:scaleY(-1)}
+  .card::after{bottom:6px;right:6px;transform:scaleX(-1)}
+
+  .reveal{transition:opacity .9s ease,translate .9s cubic-bezier(.2,.8,.3,1)}
+  /* polaroid gallery */
+  .polaroid{position:relative;background:#fff;padding:7px 7px 24px;border-radius:2px;box-shadow:0 6px 16px -8px rgba(59,42,43,.35)}
+  .polaroid .photo{border-radius:0}
+  .polaroid:nth-child(1){rotate:-2.5deg}.polaroid:nth-child(2){rotate:1.5deg}.polaroid:nth-child(3){rotate:-1deg}
+  .polaroid:nth-child(4){rotate:2deg}.polaroid:nth-child(5){rotate:-1.5deg}.polaroid:nth-child(6){rotate:2.5deg}
+  @media (max-width:600px){ .polaroid{padding:4px 4px 14px} .grid{gap:.8rem .6rem} }
+
+  /* photos pop out a little on hover (phones: while pressed) */
+  .hero-photo,.polaroid{transition:opacity .9s ease,translate .6s cubic-bezier(.2,.8,.3,1),rotate .35s ease,scale .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s ease}
+  .photo img{transition:scale .6s cubic-bezier(.2,.8,.3,1)}
+  @media (hover:hover){
+    .polaroid:hover{translate:0 -6px;scale:1.07;rotate:0deg;box-shadow:0 18px 32px -12px rgba(59,42,43,.45);z-index:2}
+    .hero-photo:hover{translate:0 -6px;scale:1.03;box-shadow:0 22px 40px -16px rgba(59,42,43,.45)}
+    .hero-photo:hover img,.polaroid:hover img{scale:1.05}
+  }
+  @media (hover:none){ .polaroid:active,.hero-photo:active{scale:1.05;rotate:0deg;box-shadow:0 14px 26px -12px rgba(59,42,43,.4);z-index:2} }
+
+  /* fade in on scroll */
+  html.js .reveal:not(.in){opacity:0;translate:0 18px}
+
+  /* footer heart */
+  .heart{color:var(--rose)}
+
+  /* loading screen: gold Ganesh + a thin line drawing out */
+  html:not(.js) #loader{display:none}
+  #loader{position:fixed;inset:0;z-index:60;background-color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;transition:opacity .7s ease,visibility .7s ease}
+  #loader img{height:90px;width:auto;animation:lfade 1.1s ease both}
+  #loader .loader-line{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:lline 1.3s ease .35s both}
+  #loader.gone{opacity:0;visibility:hidden}
+  @keyframes lfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes lline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  @media (prefers-reduced-motion:reduce){
+    html.js .reveal:not(.in){opacity:1;translate:none}
+    .reveal,.hero-photo,.polaroid,.photo img{transition:none}
+    .polaroid:hover,.polaroid:active,.hero-photo:hover,.hero-photo:active,.photo img{translate:none !important;scale:none !important}
+    body.opened .hero .foil,#loader img,#loader .loader-line{animation:none}
+  }
 </style>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><img src="assets/ganesh-gold.png" alt="" width="62" height="90"><span class="loader-line"></span></div>
 <div id="envelope" role="dialog" aria-modal="true" aria-labelledby="env-title">
   <button type="button" class="lang-btn" data-lang-toggle></button>
   <div class="blessing">
-    <img src="assets/ganesh.png" alt="Lord Ganesha" data-i18n-alt="ganeshAlt" width="41" height="60">
+    <img src="assets/ganesh-gold.png" alt="Lord Ganesha" data-i18n-alt="ganeshAlt" width="41" height="60">
     <p class="shloka" lang="hi">॥ श्री गणेशाय नमः ॥</p>
   </div>
   <p class="eyebrow" id="env-title" data-i18n="envTitle">You're invited</p>
@@ -241,11 +298,11 @@
   <div class="hero" id="top">
     <div class="container">
       <div class="blessing">
-        <img src="assets/ganesh.png" alt="Lord Ganesha" data-i18n-alt="ganeshAlt" width="52" height="76">
+        <img src="assets/ganesh-gold.png" alt="Lord Ganesha" data-i18n-alt="ganeshAlt" width="52" height="76">
         <p class="shloka" lang="hi">॥ श्री गणेशाय नमः ॥</p>
       </div>
       <p class="eyebrow" data-i18n="heroEyebrow">Silver Jubilee · 25 years together</p>
-      <h1 id="title" tabindex="-1" data-i18n="title">Sudhir <span class="amp">&amp;</span> Sunayna</h1>
+      <h1 id="title" class="foil" tabindex="-1" data-i18n="title">Sudhir <span class="amp">&amp;</span> Sunayna</h1>
       <p class="lead" data-i18n="lead">invite you to celebrate with them</p>
       <p class="when" data-i18n="when">Wednesday, 17 February 2027 · 6:00 PM</p>
       <p class="where" data-i18n="where">Pallavi Grand Hotel</p>
@@ -325,9 +382,9 @@
 
 <footer>
   <div class="container wide">
-    <p class="names" data-i18n="footNames">Sudhir &amp; Sunayna</p>
+    <p class="names foil" data-i18n="footNames">Sudhir &amp; Sunayna</p>
     <p class="date" data-i18n="footDate">17 February 2027 · Pallavi Grand Hotel</p>
-    <p class="credit" data-i18n="credit">Made with love by <strong>RoJha Solutions</strong></p>
+    <p class="credit" data-i18n="credit">Made with <span class="heart" aria-hidden="true">♥</span><span class="sr-only">love</span> by <strong>RoJha Solutions</strong></p>
   </div>
 </footer>
 
@@ -382,7 +439,7 @@
     newTab: ' (नए टैब में खुलेगा)',
     footNames: 'सुधीर एवं सुनयना',
     footDate: '17 फ़रवरी 2027 · पल्लवी ग्रैंड होटल',
-    credit: '<strong>RoJha Solutions</strong> द्वारा प्रेम से निर्मित',
+    credit: '<strong>RoJha Solutions</strong> द्वारा <span class="heart" aria-hidden="true">♥</span><span class="sr-only">प्रेम</span> से निर्मित',
     // dynamic text
     daysToGo: n => `${n} दिन शेष`, tomorrow: 'कल',
     petalsPause: 'पंखुड़ियाँ रोकें', petalsShow: 'पंखुड़ियाँ दिखाएँ',
@@ -463,6 +520,8 @@
       document.body.classList.remove('locked');
       behind.forEach(el => el.inert = false);
       document.getElementById('title').focus({ preventScroll: true });
+      document.body.classList.add('opened');
+      startReveal();
       setTimeout(() => envelope.hidden = true, still ? 0 : 900);
     }, still ? 0 : 1900);
   }
@@ -472,8 +531,8 @@
   const grid = document.getElementById('grid');
   for (let i = 1; i <= 6; i++) {
     const li = document.createElement('li');
-    li.className = 'photo';
-    li.innerHTML = `<p class="ph" aria-hidden="true"></p><img src="photos/${i}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
+    li.className = 'polaroid';
+    li.innerHTML = `<div class="photo"><p class="ph" aria-hidden="true"></p><img src="photos/${i}.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`;
     grid.appendChild(li);
   }
   onLang.push(() => grid.querySelectorAll('li').forEach((li, i) => {
@@ -588,6 +647,34 @@
     if (days > 1) { cd.textContent = t('daysToGo')(days); cd.hidden = false; }
     else if (days === 1) { cd.textContent = t('tomorrow'); cd.hidden = false; }
   });
+
+  /* ================= Fade in on scroll (starts once the envelope is open) ================= */
+  function startReveal(){
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || still) { els.forEach(el => el.classList.add('in')); return; }
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      setTimeout(() => e.target.style.transitionDelay = '', 1600);   // stagger only on first reveal
+    }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  }
+  document.querySelectorAll('main section .eyebrow, main section h2, .prose, .sign, .card, .contact-sub, .contact-btns, .hero-photo, footer .names, footer .date')
+    .forEach(el => el.classList.add('reveal'));
+  document.querySelectorAll('.card, .polaroid').forEach(el => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = ([...el.parentNode.children].indexOf(el) * 90) + 'ms';
+  });
+
+  /* ================= Loading screen ================= */
+  const loader = document.getElementById('loader');
+  const hideLoader = () => {
+    if (!loader || loader.classList.contains('gone')) return;
+    const wait = Math.max(0, (still ? 250 : 1300) - performance.now());
+    setTimeout(() => { loader.classList.add('gone'); setTimeout(() => loader.remove(), 800); }, wait);
+  };
+  if (document.readyState === 'complete') hideLoader(); else addEventListener('load', hideLoader);
+  setTimeout(hideLoader, 3200);   // never wait longer than this
 
   applyLang();
 </script>
