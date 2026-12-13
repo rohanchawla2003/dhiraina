@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sudhir &amp; Sunayna · Silver Jubilee</title>
-<meta name="description" content="Sudhir & Sunayna invite you to celebrate their Silver Jubilee — Wednesday, 17 February 2027, 7:00 PM, Pallavi Grand Hotel.">
+<meta name="description" content="Sudhir & Sunayna invite you to celebrate their Silver Jubilee — Wednesday, 17 February 2027, 6:00 PM, Pallavi Grand Hotel.">
 <meta property="og:title" content="Sudhir & Sunayna · Silver Jubilee">
-<meta property="og:description" content="25 years together · Wednesday, 17 February 2027 · 7:00 PM · Pallavi Grand Hotel">
+<meta property="og:description" content="25 years together · Wednesday, 17 February 2027 · 6:00 PM · Pallavi Grand Hotel">
 <meta property="og:image" content="photos/hero.jpg">
 <meta name="theme-color" content="#fbf5f3">
 <script>document.documentElement.classList.add('js')</script>
@@ -173,7 +173,7 @@
       <p class="eyebrow">Silver Jubilee · 25 years together</p>
       <h1 id="title" tabindex="-1">Sudhir <span class="amp">&amp;</span> Sunayna</h1>
       <p class="lead">invite you to celebrate with them</p>
-      <p class="when">Wednesday, 17 February 2027 · 7:00 PM</p>
+      <p class="when">Wednesday, 17 February 2027 · 6:00 PM</p>
       <p class="where">Pallavi Grand Hotel</p>
       <p class="countdown" id="countdown" hidden></p>
     </div>
@@ -205,7 +205,7 @@
         <div class="card">
           <h3>When</h3>
           <p class="big">Wednesday<br>17 February 2027</p>
-          <p class="small">7:00 PM onwards</p>
+          <p class="small">6:00 PM onwards</p>
           <button class="btn" id="cal" type="button">Add to calendar</button>
         </div>
         <div class="card">
@@ -308,7 +308,7 @@
   }
 
   // Days to go (plain text, no ticking)
-  const target = Date.parse('2027-02-17T19:00:00+05:30');
+  const target = Date.parse('2027-02-17T18:00:00+05:30');
   const days = Math.ceil((target - Date.now()) / 864e5);
   const cd = document.getElementById('countdown');
   if (days > 1) { cd.textContent = days + ' days to go'; cd.hidden = false; }
@@ -319,7 +319,7 @@
     title: "Sudhir & Sunayna's Silver Jubilee",
     details: 'Celebrating 25 years together. Directions: https://maps.app.goo.gl/GRFztdz3LMmxfwHc6',
     location: 'Pallavi Grand Hotel',
-    start: '20270217T133000Z', end: '20270217T173000Z'   // 7:00–11:00 PM IST
+    start: '20270217T123000Z', end: '20270217T163000Z'   // 6:00–10:00 PM IST
   };
   const status = document.getElementById('cal-status');
   document.getElementById('cal').addEventListener('click', () => {

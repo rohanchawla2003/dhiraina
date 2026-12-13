@@ -6,7 +6,7 @@ A very aesthetic, mobile-first invitation website for **Sudhir & Sunayna's Silve
 shared link on their phones.
 
 ## Facts
-- Date: Wednesday, 17 February 2027 — 7:00 PM (IST)
+- Date: Wednesday, 17 February 2027 — 6:00 PM (IST)
 - Venue: Pallavi Grand Hotel — https://maps.app.goo.gl/GRFztdz3LMmxfwHc6
 - Footer credit, bottom right: "made with love · RoJha Solutions"
 
@@ -28,7 +28,7 @@ shared link on their phones.
 - Hero: names in script, "XXV", "Celebrating 25 years of togetherness", 2002 · 2027.
 - Arched portrait frame for main photo.
 - Short heartfelt note from the hosts.
-- Live countdown to 17 Feb 2027 19:00 IST.
+- Live countdown to 17 Feb 2027 18:00 IST.
 - Event card: date, time, venue, Get Directions + Add to Calendar (.ics download).
 - Gallery: 6 frames in an editorial staggered layout, placeholders until `photos/1.jpg`…`6.jpg` exist.
 - Closing: "With love, Sudhir & Sunayna"; credit fixed in the bottom-right of the footer.
