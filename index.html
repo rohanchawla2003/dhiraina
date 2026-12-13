@@ -267,7 +267,7 @@
           <h3 data-i18n="whenH">When</h3>
           <p class="big" data-i18n="whenBig">Wednesday<br>17 February 2027</p>
           <p class="small" data-i18n="whenSmall">6:00 PM onwards</p>
-          <button class="btn" id="cal" type="button" data-i18n="cal">Add to calendar</button>
+          <a class="btn" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sudhir%20%26%20Sunayna%27s%20Silver%20Jubilee&amp;dates=20270217T123000Z%2F20270217T163000Z&amp;details=Celebrating%2025%20years%20together.%20Directions%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FGRFztdz3LMmxfwHc6&amp;location=Pallavi%20Grand%20Hotel&amp;ctz=Asia%2FKolkata" target="_blank" rel="noopener"><span data-i18n="cal">Add to Google Calendar</span><span class="sr-only" data-i18n="newTab"> (opens in a new tab)</span></a>
         </div>
         <div class="card">
           <h3 data-i18n="whereH">Where</h3>
@@ -276,7 +276,6 @@
           <a class="btn" href="https://maps.app.goo.gl/GRFztdz3LMmxfwHc6" target="_blank" rel="noopener" data-i18n="dir">Get directions<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
         </div>
       </div>
-      <p class="sr-only" role="status" id="cal-status"></p>
     </div>
   </section>
 
@@ -354,7 +353,7 @@
     whenH: 'कब',
     whenBig: 'बुधवार<br>17 फ़रवरी 2027',
     whenSmall: 'शाम 6:00 बजे से',
-    cal: 'कैलेंडर में जोड़ें',
+    cal: 'Google Calendar में जोड़ें',
     whereH: 'कहाँ',
     whereBig: 'पल्लवी ग्रैंड<br>होटल',
     whereSmall: 'रात्रिभोज एवं उत्सव',
@@ -375,8 +374,6 @@
     daysToGo: n => `${n} दिन शेष`, tomorrow: 'कल',
     petalsPause: 'पंखुड़ियाँ रोकें', petalsShow: 'पंखुड़ियाँ दिखाएँ',
     musicPlay: 'संगीत चलाएँ', musicPause: 'संगीत रोकें',
-    calGoogle: 'Google Calendar नए टैब में खुल गया।',
-    calFile: 'कैलेंडर फ़ाइल डाउनलोड हो गई। इवेंट जोड़ने के लिए इसे खोलें।',
     waText: 'नमस्ते! सुधीर एवं सुनयना की रजत जयंती (17 फ़रवरी) के बारे में संदेश:',
     photo: 'फ़ोटो',
     heroAlt: 'फूलों की सजावट के सामने औपचारिक नीले परिधान में सुधीर और सुनयना',
@@ -394,8 +391,6 @@
     daysToGo: n => `${n} days to go`, tomorrow: 'Tomorrow',
     petalsPause: 'Pause petals', petalsShow: 'Show petals',
     musicPlay: 'Play music', musicPause: 'Pause music',
-    calGoogle: 'Google Calendar opened in a new tab.',
-    calFile: 'Calendar file downloaded. Open it to add the event.',
     waText: "Hello! A message about Sudhir & Sunayna's Silver Jubilee (17 February):",
     photo: 'Photo',
     heroAlt: document.getElementById('hero-img')?.alt || '',
@@ -579,37 +574,6 @@
     const days = Math.ceil((target - Date.now()) / 864e5);
     if (days > 1) { cd.textContent = t('daysToGo')(days); cd.hidden = false; }
     else if (days === 1) { cd.textContent = t('tomorrow'); cd.hidden = false; }
-  });
-
-  /* ================= Add to calendar ================= */
-  const EVT = {
-    title: "Sudhir & Sunayna's Silver Jubilee",
-    details: 'Celebrating 25 years together. Directions: https://maps.app.goo.gl/GRFztdz3LMmxfwHc6',
-    location: 'Pallavi Grand Hotel',
-    start: '20270217T123000Z', end: '20270217T163000Z'   // 6:00–10:00 PM IST
-  };
-  const status = document.getElementById('cal-status');
-  document.getElementById('cal').addEventListener('click', () => {
-    if (/android/i.test(navigator.userAgent)) {
-      window.open('https://calendar.google.com/calendar/render?action=TEMPLATE'
-        + '&text=' + encodeURIComponent(EVT.title) + '&dates=' + EVT.start + '/' + EVT.end
-        + '&details=' + encodeURIComponent(EVT.details) + '&location=' + encodeURIComponent(EVT.location), '_blank', 'noopener');
-      status.textContent = t('calGoogle');
-      return;
-    }
-    const esc = s => s.replace(/[,;\\]/g, '\\$&');
-    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RoJha Solutions//Silver Jubilee//EN','METHOD:PUBLISH','BEGIN:VEVENT',
-      'UID:sudhir-sunayna-silver-jubilee-20270217@rojha',
-      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
-      'DTSTART:' + EVT.start, 'DTEND:' + EVT.end,
-      'SUMMARY:' + esc(EVT.title), 'DESCRIPTION:' + esc(EVT.details), 'LOCATION:' + esc(EVT.location),
-      'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Reminder','END:VALARM',
-      'END:VEVENT','END:VCALENDAR'].join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-    a.download = 'Sudhir-Sunayna-Silver-Jubilee.ics';
-    document.body.appendChild(a); a.click(); a.remove();
-    status.textContent = t('calFile');
   });
 
   applyLang();
