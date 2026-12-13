@@ -141,7 +141,10 @@
     box-shadow:inset -1px -1px 2px rgba(120,40,50,.15);animation:sway ease-in-out infinite}
   @keyframes fall{from{transform:translateY(-8%)}to{transform:translateY(104%)}}
   /* nothing else moves while the envelope is closed or opening */
-  body.locked .petal,body.locked .petal i{animation-play-state:paused}
+  body.locked .petal,body.locked .petal i,.petals.off .petal,.petals.off .petal i{animation-play-state:paused}
+  /* low-power phones: no grain on the moving flaps, no shimmer */
+  html.lite .flap{background-image:none}
+  html.lite .foil{animation:none !important}
   @keyframes sway{0%{transform:translateX(0) rotate(0)}50%{transform:translateX(var(--x)) rotate(170deg)}100%{transform:translateX(0) rotate(340deg)}}
   .no-petals .petals{display:none}
   @media (prefers-reduced-motion:reduce){ .petals{display:none} }
@@ -211,7 +214,7 @@
 
   /* ---------- finishing touches (deliberately light) ---------- */
   /* paper texture */
-  body,.flap,#loader{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  body,.flap,#loader{background-image:url("assets/paper.png")}
 
   /* gold foil: names + blessing */
   .foil{background-image:linear-gradient(100deg,#7a5a1e 0%,var(--gold) 28%,#7f6026 50%,var(--gold) 72%,#7a5a1e 100%);background-size:220% 100%;background-position:0 0;
@@ -236,7 +239,6 @@
   .card::before{top:6px;left:6px;transform:scaleY(-1)}
   .card::after{bottom:6px;right:6px;transform:scaleX(-1)}
 
-  .reveal{transition:opacity .9s ease,translate .9s cubic-bezier(.2,.8,.3,1)}
   /* polaroid gallery */
   .polaroid{position:relative;background:#fff;padding:7px 7px 24px;border-radius:2px;box-shadow:0 6px 16px -8px rgba(59,42,43,.35)}
   .polaroid .photo{border-radius:0}
@@ -245,17 +247,17 @@
   @media (max-width:600px){ .polaroid{padding:4px 4px 14px} .grid{gap:.8rem .6rem} }
 
   /* photos pop out a little on hover (phones: while pressed) */
-  .hero-photo,.polaroid{transition:opacity .9s ease,translate .6s cubic-bezier(.2,.8,.3,1),rotate .35s ease,scale .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s ease}
-  .photo img{transition:scale .6s cubic-bezier(.2,.8,.3,1)}
+  .hero-photo,.polaroid{transition:translate .45s cubic-bezier(.22,.8,.3,1),rotate .45s cubic-bezier(.22,.8,.3,1),scale .45s cubic-bezier(.22,.8,.3,1)}
+  .polaroid::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;box-shadow:0 18px 32px -12px rgba(59,42,43,.45);opacity:0;transition:opacity .45s ease}
+  .photo img{transition:scale .6s cubic-bezier(.22,.8,.3,1)}
   @media (hover:hover){
-    .polaroid:hover{translate:0 -6px;scale:1.07;rotate:0deg;box-shadow:0 18px 32px -12px rgba(59,42,43,.45);z-index:2}
-    .hero-photo:hover{translate:0 -6px;scale:1.03;box-shadow:0 22px 40px -16px rgba(59,42,43,.45)}
+    .polaroid:hover{translate:0 -6px;scale:1.07;rotate:0deg;z-index:2}
+    .polaroid:hover::after{opacity:1}
+    .hero-photo:hover{translate:0 -6px;scale:1.03}
     .hero-photo:hover img,.polaroid:hover img{scale:1.05}
   }
-  @media (hover:none){ .polaroid:active,.hero-photo:active{scale:1.05;rotate:0deg;box-shadow:0 14px 26px -12px rgba(59,42,43,.4);z-index:2} }
-
-  /* fade in on scroll */
-  html.js .reveal:not(.in){opacity:0;translate:0 18px}
+  @media (hover:none){ .polaroid:active,.hero-photo:active{scale:1.05;rotate:0deg;z-index:2}
+    .polaroid:active::after{opacity:1} }
 
   /* footer heart */
   .heart{color:var(--rose)}
@@ -264,21 +266,21 @@
   html:not(.js) #loader{display:none}
   #loader{position:fixed;inset:0;z-index:60;background-color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;transition:opacity .7s ease,visibility .7s ease}
   #loader img{height:90px;width:auto;animation:lfade 1.1s ease both}
-  #loader .loader-line{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:lline 1.3s ease .35s both}
+  #loader .loader-line{width:140px;height:2px;border-radius:2px;background:rgba(158,122,44,.18);overflow:hidden;animation:lfade 1.1s ease .2s both}
+  #loader .loader-line i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.22,.8,.3,1)}
   #loader.gone{opacity:0;visibility:hidden}
   @keyframes lfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  @keyframes lline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
   @media (prefers-reduced-motion:reduce){
-    html.js .reveal:not(.in){opacity:1;translate:none}
-    .reveal,.hero-photo,.polaroid,.photo img{transition:none}
+    .hero-photo,.polaroid,.polaroid::after,.photo img{transition:none}
     .polaroid:hover,.polaroid:active,.hero-photo:hover,.hero-photo:active,.photo img{translate:none !important;scale:none !important}
     body.opened .hero .foil,#loader img,#loader .loader-line{animation:none}
+    #loader .loader-line i{transition:none}
   }
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><img src="assets/ganesh-gold.png" alt="" width="62" height="90"><span class="loader-line"></span></div>
+<div id="loader" aria-hidden="true"><img src="assets/ganesh-gold.png" alt="" width="62" height="90"><span class="loader-line"><i></i></span></div>
 <div id="envelope" role="dialog" aria-modal="true" aria-label="Invitation">
   <div class="flap flap-left" aria-hidden="true"></div>
   <div class="flap flap-right" aria-hidden="true"></div>
@@ -519,13 +521,16 @@
   behind.forEach(el => el.inert = true);
   document.body.classList.add('locked');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // low-power phones (little memory, few cores, or data saver on): lighter effects
+  const lite = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || !!(navigator.connection && navigator.connection.saveData);
+  if (lite) document.documentElement.classList.add('lite');
   function openEnvelope(){
     if (envelope.classList.contains('open')) return;
     envelope.classList.add('open');
     // Music starts with this tap (browsers don't allow sound before the first tap). "Pause music" stops it.
     if (!Music.on) { Music.toggle(); renderMusicBtn(); }
     // Only the flaps move while it opens (transform + opacity, run by the GPU at full frame rate).
-    // The page wakes up (unlock, gold shimmer, fade-ins) once the last fold has finished.
+    // The page wakes up (unlock, gold shimmer) once the last fold has finished.
     const lastFlap = envelope.querySelector('.flap-bottom');
     let woken = false;
     const wake = () => {
@@ -535,7 +540,6 @@
       behind.forEach(el => el.inert = false);
       document.getElementById('title').focus({ preventScroll: true });
       document.body.classList.add('opened');
-      startReveal();
     };
     if (still) setTimeout(wake, 450);
     else { lastFlap.addEventListener('animationend', wake, { once: true }); setTimeout(wake, 4800); }   // fallback
@@ -547,7 +551,7 @@
   for (let i = 1; i <= 6; i++) {
     const li = document.createElement('li');
     li.className = 'polaroid';
-    li.innerHTML = `<div class="photo"><p class="ph" aria-hidden="true"></p><img src="photos/${i}.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`;
+    li.innerHTML = `<div class="photo"><p class="ph" aria-hidden="true"></p><img src="photos/${i}.jpg" alt="" width="480" height="640" decoding="async" onerror="this.remove()"></div>`;
     grid.appendChild(li);
   }
   onLang.push(() => grid.querySelectorAll('li').forEach((li, i) => {
@@ -560,7 +564,8 @@
   if (!still) {
     const rand = (a, b) => a + Math.random() * (b - a);
     document.querySelectorAll('.petals').forEach(layer => {
-      for (let i = 0; i < +layer.dataset.count; i++) {
+      const count = lite ? Math.ceil(layer.dataset.count / 2) : +layer.dataset.count;
+      for (let i = 0; i < count; i++) {
         const p = document.createElement('span');
         p.className = 'petal';
         const dur = rand(9, 15);
@@ -575,6 +580,11 @@
         layer.appendChild(p);
       }
     });
+    // petals only animate while their photo is on screen
+    if ('IntersectionObserver' in window) {
+      const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
+      document.querySelectorAll('.petals').forEach(l => pio.observe(l));
+    }
     petalBtn.hidden = false;
     petalBtn.addEventListener('click', () => { document.body.classList.toggle('no-petals'); renderPetalBtn(); });
   }
@@ -663,33 +673,33 @@
     else if (days === 1) { cd.textContent = t('tomorrow'); cd.hidden = false; }
   });
 
-  /* ================= Fade in on scroll (starts once the envelope is open) ================= */
-  function startReveal(){
-    const els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window) || still) { els.forEach(el => el.classList.add('in')); return; }
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in'); io.unobserve(e.target);
-      setTimeout(() => e.target.style.transitionDelay = '', 1600);   // stagger only on first reveal
-    }), { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(el => io.observe(el));
-  }
-  document.querySelectorAll('main section .eyebrow, main section h2, .prose, .sign, .card, .contact-sub, .contact-btns, .hero-photo, footer .names, footer .date')
-    .forEach(el => el.classList.add('reveal'));
-  document.querySelectorAll('.card, .polaroid').forEach(el => {
-    el.classList.add('reveal');
-    el.style.transitionDelay = ([...el.parentNode.children].indexOf(el) * 90) + 'ms';
-  });
-
-  /* ================= Loading screen ================= */
+  /* ================= Loading screen =================
+     Stays up (gold Ganesh + progress line) until every photo is downloaded and decoded,
+     the fonts are ready and the song is downloaded, so nothing loads later while scrolling.
+     Never longer than 15 s on a very slow connection. */
   const loader = document.getElementById('loader');
+  const bar = loader && loader.querySelector('.loader-line i');
+  const t0 = performance.now();
+  let loaderDone = false;
   const hideLoader = () => {
-    if (!loader || loader.classList.contains('gone')) return;
-    const wait = Math.max(0, (still ? 250 : 1300) - performance.now());
+    if (loaderDone || !loader) return; loaderDone = true;
+    if (bar) bar.style.transform = 'scaleX(1)';
+    const wait = Math.max(still ? 0 : 450, (still ? 300 : 1500) - (performance.now() - t0));   // let the line finish filling
     setTimeout(() => { loader.classList.add('gone'); setTimeout(() => loader.remove(), 800); }, wait);
   };
-  if (document.readyState === 'complete') hideLoader(); else addEventListener('load', hideLoader);
-  setTimeout(hideLoader, 3200);   // never wait longer than this
+  if (loader) {
+    const imgReady = img => new Promise(res => {
+      const done = () => (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(res);
+      if (img.complete) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', res, { once: true }); }
+    });
+    const tasks = [...document.querySelectorAll('img')].filter(i => !loader.contains(i)).map(imgReady);
+    if (document.fonts && document.fonts.ready) tasks.push(document.fonts.ready.catch(() => {}));
+    tasks.push(fetch('music/song.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => {}));
+    let n = 0;
+    tasks.forEach(p => p.then(() => { n++; if (bar && !loaderDone) bar.style.transform = 'scaleX(' + (n / tasks.length * .92) + ')'; }));
+    Promise.all(tasks).then(hideLoader);
+    setTimeout(hideLoader, 15000);
+  }
 
   applyLang();
 </script>
