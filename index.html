@@ -500,8 +500,8 @@
   onLang.push(renderPetalBtn);
 
   /* ================= Background music (only on tap) =================
-     If you add music/song.mp3 it is used; otherwise a soft piano loop is
-     generated in the browser (no copyright issues). */
+     Plays music/song.mp3 (2-minute section of "Chaudhary", looped); if it
+     can't load, a soft piano loop is generated in the browser instead. */
   const Music = (() => {
     let ctx, out, timer, next = 0, step = 0, audio = null, mode = null, on = false;
     const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
